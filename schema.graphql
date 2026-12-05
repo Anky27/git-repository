@@ -1,0 +1,22 @@
+type Order {
+  id: ID!
+  customer: String!
+  total: Float!
+  status: OrderStatus!
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  SHIPPED
+  CANCELLED
+}
+
+type Query {
+  order(id: ID!): Order
+  orders: [Order!]!
+}
+
+type Mutation {
+  updateOrderStatus(id: ID!, status: OrderStatus!): Order
+}
